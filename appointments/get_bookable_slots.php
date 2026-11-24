@@ -80,5 +80,10 @@ try {
     echo json_encode(['provider_id' => $provider, 'date' => $date, 'slots' => $slots]);
 } catch (mysqli_sql_exception $e) {
     http_response_code(500);
-    echo json_encode(['error' => 'Could not retrieve appointment times.']);
+
+    echo json_encode([
+        'error' => 'Could not retrieve appointment times.',
+        'debug' => $e->getMessage(),
+        'line' => $e->getLine()
+    ]);
 }

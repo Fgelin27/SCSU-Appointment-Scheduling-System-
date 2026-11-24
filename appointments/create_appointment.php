@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit(json_encode(['error' => 'POST requests only.']));
 }
 
-require_once __DIR__ . '../db.php';
+require_once __DIR__ . '/../db.php';
 
 $student = (int) $_SESSION['accountID'];
 $provider = filter_input(INPUT_POST, 'provider_id', FILTER_VALIDATE_INT);
@@ -38,6 +38,18 @@ if (
 ) {
     http_response_code(400);
     exit(json_encode(['error' => 'Invalid appointment details.']));
+}
+// Validate appointment duration (30 minutes)
+$startTime = new DateTime($start);
+$endTime = new DateTime($end);
+
+$duration = ($endTime->getTimestamp() - $startTime->getTimestamp()) / 60;
+
+if ($duration !== 30) {
+    http_response_code(400);
+    exit(json_encode([
+        'error' => 'Appointments must be 30 minutes long.'
+    ]));
 }
 
 try {
@@ -134,13 +146,23 @@ try {
     ]);
 
 } catch (Throwable $e) {
-    $conn->rollback();
+    if ($conn->errno === 0 || $conn->connect_errno === 0) {
+        try {
+            $conn->rollback();
+        } catch (Throwable $rollbackError) {
+            error_log($rollbackError->getMessage());
+        }
+    }
+
+    error_log('Appointment creation error: ' . $e->getMessage());
 
     $status = $e instanceof RuntimeException ? 409 : 500;
+
     http_response_code($status);
 
-    echo json_encode(['error' => $status === 409
-        ? $e->getMessage()
-        : 'Appointment creation failed.'
+    echo json_encode([
+        'error' => $status === 409
+            ? $e->getMessage()
+            : 'Appointment creation failed.'
     ]);
 }
