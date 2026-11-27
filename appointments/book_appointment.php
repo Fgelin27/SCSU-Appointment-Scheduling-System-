@@ -219,7 +219,7 @@ if (
             if (availableSlots.length === 0) {
                 resetSlots("No available appointment times");
                 showStatus(
-                    "No appointment times are available for this provider on that date.",
+                    "No appointment times are available for this provider on that date.\nPlease try a different date.",
                     "error"
                 );
                 return;

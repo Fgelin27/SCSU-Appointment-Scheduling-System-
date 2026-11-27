@@ -50,11 +50,43 @@
                         <option value="Advisor">Advisor</option>
                         <option value="Faculty">Faculty</option>
                         <option value="Tutor">Tutor</option>
-                    </select> <br>
+                    </select>
+                    <div id="provider-code-section" hidden>
+                        <label for="provider_code">Provider Secret Code:</label>
+                        <input name="provider_code" id="provider_code" type="password" placeholder="Enter provider access code"
+                        autocomplete="off" disabled
+                        >
+                    </div><br>
                 </div>
 
                 <button type="submit" class="primary-button">Submit</button>
             </form>
+            <script>
+            const roleSelect = document.getElementById('role');
+            const providerSection = document.getElementById('provider-code-section');
+            const providerCode = document.getElementById('provider_code');
+
+            const providerRoles = ['Professor', 'Advisor', 'Faculty', 'Tutor'];
+
+            roleSelect.addEventListener('change', function () {
+
+                if (providerRoles.includes(this.value)) {
+
+                    providerSection.hidden = false;
+                    providerCode.disabled = false;
+                    providerCode.required = true;
+
+                } else {
+
+                    providerSection.hidden = true;
+                    providerCode.disabled = true;
+                    providerCode.required = false;
+                    providerCode.value = '';
+
+                }
+
+            });
+        </script>
         </section>
     </main>
 
