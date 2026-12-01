@@ -194,6 +194,7 @@ h2 {
 
 .primary-button,
 .cancel-button,
+.confirm-button,
 .edit-button,
 .delete-button {
     display: inline-block;
@@ -212,6 +213,7 @@ h2 {
 .primary-button {
     background: var(--scsu-spirit-red);
     color: rgb(255, 255, 255);
+    text-decoration: none;
 }
 
 .primary-button:hover {
@@ -230,10 +232,15 @@ h2 {
     color: white;
 }
 
+.confirm-button,
 .edit-button {
     background: var(--scsu-glacier-blue);
     color: white;
     margin-right: 8px;
+}
+
+.confirm-button:hover {
+    background: var(--scsu-slate-dark);
 }
 
 .edit-button:hover {

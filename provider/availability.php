@@ -33,6 +33,7 @@ $providerId = (int) $_SESSION['accountID'];
                 <h1>SCSU Appointment Scheduling System</h1>
             </div>
         </div>
+        <a class="primary-button" href="../appointments/my_appointments.php">My Appointments</a>
 
     </div>
     </header>

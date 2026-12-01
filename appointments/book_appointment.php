@@ -32,6 +32,7 @@ if (
                 <h1>SCSU Appointment Scheduling System</h1>
             </div>
         </div>
+        <a class="primary-button" href="my_appointments.php">My Appointments</a>
     </div>
 </header>
 
