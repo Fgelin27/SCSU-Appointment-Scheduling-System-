@@ -1,5 +1,4 @@
 <?php
-session_start();
 
 # Connect to mysql database (Requires an already created database with the name in db_login.php)
 session_start();
@@ -16,6 +15,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     # Get username and password from the form in account_login.php
     $username = $_POST['username'];
     $password = $_POST['password'];
+
+    if ($username === '' || $password === ''){
+        $_SESSION['login_error'] = "Username and password are required,";
+        header("Location: account_login.php");
+        exit;
+
+    }
 
     # Prepares statement for mysql, retrieves all accounts where username and password match (Two accounts shouldn't share same user and pass)
     $login_statement=$conn->prepare("SELECT * FROM account WHERE Username = ? AND Password = AES_ENCRYPT(?,?);");
@@ -51,7 +57,9 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "Welcome " . $_SESSION['firstName'] . " " . $_SESSION['lastName'] . "!";
 
     } else {
-        echo "An invalid username or password was entered.";
+        $_SESSION['login_error'] = "An invalid username or password was entered.";
+        header("Location: account_login.php");
+        exit;
     }
     /* Debug messages to test reading data from form and storing it in session
     echo "$username";

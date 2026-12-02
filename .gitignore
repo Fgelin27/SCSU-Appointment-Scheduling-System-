@@ -1,5 +1,11 @@
 # Local database credentials
 db_login.php
+/.env
+/.env.local
+
+# Private keys
+*.pem
+*.key
 
 # Temporary files
 tempCodeRunnerFile.php

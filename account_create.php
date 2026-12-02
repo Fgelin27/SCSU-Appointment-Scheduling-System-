@@ -1,3 +1,8 @@
+<?php
+session_start();
+$createError = $_SESSION['create_error']?? "";
+unset($_SESSION['create_error']);
+?>
 <html>
 <head>
     
@@ -29,6 +34,11 @@
         <section class="card creator-card">
 
             <h1>Account Creator</h1>
+            <?php if (!empty($createError)): ?>
+                <div class="message error">
+                    <?php echo htmlspecialchars($createError); ?>
+                </div>
+            <?php endif; ?>
             <form action="account_create_get.php" method="post">
                 <div class="form-group">
                     <label for="username">Username:</label>

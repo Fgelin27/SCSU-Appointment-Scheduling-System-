@@ -1,13 +1,11 @@
 <?php
 session_start();
-$accountCreated ="";
 
-if(isset($_SESSION['account_created'])){
-    $accountCreated = $_SESSION['account_created'];
-    unset($_SESSION['account_created']);
-}
-$loginFailed = (isset($_SESSION['login failed'])) && $_SESSION['login failed'] == 1;
-unset($_SESSION["login failed"]);
+$accountCreated = $_SESSION['account_created'] ?? "";
+unset($_SESSION['account_created']);
+
+$loginError= $_SESSION['login_error'] ?? "";
+unset($_SESSION['login_error']);
 
 ?>
 <!DOCTYPE html>
@@ -41,7 +39,13 @@ unset($_SESSION["login failed"]);
                     <?php echo htmlspecialchars($accountCreated); ?>
                 </div>
             <?php endif; ?>
-            <form action="account_login_authenticate.php" method="post">
+            <?php if (!empty($loginError)): ?>
+                <div class="message error">
+                    <?php echo htmlspecialchars($loginError); ?>
+                </div>
+            <?php endif; ?>
+            
+            <form action="account_login_authenticate.php" method="post" novalidate>
                 <div class="form-group">
                     <label for="text"> Username: </label>
                     <input type="text" name="username" id = "username" required> <br>

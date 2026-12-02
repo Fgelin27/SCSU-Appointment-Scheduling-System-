@@ -32,6 +32,10 @@ $providerId = (int) $_SESSION['accountID'];
             <div class="scsu-brand-text">
                 <h1>SCSU Appointment Scheduling System</h1>
             </div>
+
+            <div class ="scsu-nav">
+                <a href="../logout.php" onclick="return confirm('Are sure you want to log out?');">Logout</a>
+            </div>
         </div>
         <a class="primary-button" href="../appointments/my_appointments.php">My Appointments</a>
 

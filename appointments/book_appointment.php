@@ -19,22 +19,24 @@ if (
 </head>
 
 <body>
-<header class="scsu-header">
+    <header class="scsu-header">
     <div class="scsu-header-content">
+
         <div class="scsu-brand">
-            <img
-                src="../image/SCSU.png"
-                alt="SCSU Logo"
-                class="scsu-logo"
-            >
+            <img src="../image/SCSU.png" alt="SCSU logo" class="scsu-logo">
 
             <div class="scsu-brand-text">
                 <h1>SCSU Appointment Scheduling System</h1>
             </div>
+
+            <div class ="scsu-nav">
+                <a href="../logout.php" onclick="return confirm('Are sure you want to log out?');">Logout</a>
+            </div>
         </div>
         <a class="primary-button" href="my_appointments.php">My Appointments</a>
+
     </div>
-</header>
+    </header>
 
 <main class="container provider-container">
     <h1>Book an Appointment</h1>

@@ -89,6 +89,24 @@ body {
 .scsu-nav-links a.active {
     color: var(--scsu-spirit-red);
 }
+.scsu-nav {
+    margin-left: auto;
+}
+
+.scsu-nav a {
+    display: inline-block;
+    background-color: #FFFFFF;
+    color: #9b2020;
+    padding: 8px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.scsu-nav a:hover{
+    color:#000000;
+    text-decoration: underline;
+}
+
 
 /* ==========================================================================
    4. MAIN CONTAINER
@@ -597,4 +615,3 @@ table tbody tr:hover {
         grid-template-columns: 1fr;
     }
 }
-
